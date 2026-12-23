@@ -75,7 +75,7 @@ export type Lead = { id: "atmos" | "kaammilega" | "crm" | "aurelia"; name: strin
 export const leads: Lead[] = [
   {
     id: "atmos", name: "Atmos", line: "Find an event by how you feel tonight, not by its category.",
-    image: atmos1, home: { ...atmosHome, site: "Atmos" },
+    image: atmos1, home: { ...atmosHome, site: "theatmos.vercel.app" },
     credit: "My final project at ITVedant. I designed and built all of it.",
     uses: ["java", "spring", "mysql", "react", "tailwind", "gsap", "motion", "razorpay", "js"],
     parts: [
@@ -90,7 +90,7 @@ export const leads: Lead[] = [
       { title: "The hard part", text: "Turning a feeling into a search. Every event has a level from 1 to 10, and the slider shows everything within two levels of yours. Pick 5 and you see 3 to 7, so you get real choices and not just one exact match." },
       { title: "What I’d change", text: "Seats are held as soon as you start booking. If you never pay, they stay held. Next time I’d give them back after a few minutes." },
     ],
-    links: [],
+    links: [{ label: "Visit Atmos", url: "https://theatmos.vercel.app" }],
   },
   {
     id: "kaammilega", name: "KaamMilega", line: "Find a job, learn a skill, or book someone for a few hours of work.",
