@@ -1,0 +1,64 @@
+import Image from "next/image";
+import Board from "@/components/Board";
+import City from "@/components/City";
+import { Logos } from "@/components/Logo";
+import Motion from "@/components/Motion";
+import Features from "@/components/Features";
+import Showcase from "@/components/Showcase";
+import Skills from "@/components/Skills";
+import TryBooking from "@/components/TryBooking";
+import { Bar, HomePage } from "@/components/Window";
+import { leads, more, path, person } from "@/lib/content";
+
+export default function Page() {
+  return (
+    <>
+      <a className="skip" href="#work">Skip to the work</a>
+      <link rel="preload" as="image" href="/bay-wide.webp" media="(min-aspect-ratio: 95/100)" /><link rel="preload" as="image" href="/bay-tall.webp" media="(max-aspect-ratio: 95/100)" />
+      <header><div className="glass"><a className="name" href="#top">Anand Sundesha</a><nav aria-label="Main"><a href="#stack">Skills</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
+      <main id="top">
+        <div className="world">
+          <City />
+          <div className="over">
+            <section className="hero">
+              <h1>Anand<br />Sundesha</h1>
+              <div className="intro"><p>I’m a full stack developer in Mumbai. I build web apps, from the database to the screen you tap.</p><a className="button" href="#work">See my work</a></div>
+            </section>
+            <section className="flight"><p>Every lit window here is someone at work. This is what I work with.</p></section>
+            <section className="stack" id="stack" aria-labelledby="st"><h2 id="st">What I build with</h2><p className="hint">Open one to see where I used it.</p><Skills /></section>
+          </div>
+        </div>
+        <div id="work">
+          {leads.map((l) => (
+            <section className={`show ${l.id}`} id={l.id} key={l.id} aria-labelledby={`h-${l.id}`}>
+              {l.home && <div className="wall" />}
+              <div className="about-it"><h2 id={`h-${l.id}`}>{l.name}</h2><p className="line">{l.line}</p><p className="credit">{l.credit}</p>
+                {(l.links.length > 0 || l.id === "kaammilega") && <div className="links">{l.links.map((k) => <a className="button" key={k.url} href={k.url}>{k.label}</a>)}{l.id === "kaammilega" && <TryBooking />}</div>}
+              </div>
+              {l.id === "crm"
+                ? <><Board /><div className="parts">{l.parts.map((p) => <div key={p.title}><h3>{p.title}</h3><p>{p.text}</p></div>)}</div></>
+                : <><HomePage {...l.home!} name={l.name} /><Features name={l.name} parts={l.parts} /></>}
+              {l.story && <div className="story"><h3>How I built it</h3><dl>{l.story.map((q) => <div key={q.title}><dt>{q.title}</dt><dd>{q.text}</dd></div>)}</dl></div>}
+              <Logos ids={l.uses} />
+            </section>
+          ))}
+        </div>
+        <section className="more" id="more" aria-labelledby="mo"><div className="wall" />
+          <h2 id="mo">More things I’ve built</h2>
+          <p className="hint">Open one for a closer look.</p>
+          <Showcase />
+        </section>
+        <section className="me" id="about" aria-labelledby="ab"><div className="wall" />
+          <div><h2 id="ab">From a Bachelor of Arts to Spring Boot</h2>
+            <p>I came to code from an arts degree. Then I did an MCA and a full stack Java course, and built one small site after another along the way.</p>
+            <p>Now I work at Tzar Digital Agency in Mumbai. Most days that means Next.js and TypeScript on the front, and Go or Node.js behind it. In my own projects I like Java and Spring Boot.</p>
+            <p>My resume and certificate say Anand Mali. That’s me too.</p>
+            <a className="button" href={person.resume}>Read my resume</a></div>
+          <ol className="glass">{path.map((s) => <li key={s.what}><b>{s.link ? <a href={s.link}>{s.what}</a> : s.what}</b><span>{s.where}</span><span className="when">{s.when}</span></li>)}</ol>
+        </section>
+      </main>
+      <footer id="contact"><h2>Come and say hello</h2><a className="mail" href={`mailto:${person.email}`}>{person.email}</a><p><a href={person.linkedin}>LinkedIn</a><a href={person.github}>GitHub</a><a href={person.resume}>Resume</a></p></footer>
+      <Motion />
+    </>
+  );
+}
