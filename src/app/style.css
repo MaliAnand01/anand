@@ -16,7 +16,11 @@ header .glass, .desk .glass { -webkit-backdrop-filter: blur(18px) saturate(1.7);
 .bar-top { display: flex; align-items: center; gap: 16px; min-height: 46px; padding: 4px 18px; } .bar-top p, .address { font-size: 1rem; line-height: 1.2; padding-top: 3px; } .dots { display: flex; gap: 8px; flex: none; } .dots i { width: 13px; height: 13px; border-radius: 50%; background: #ff5f57; } .dots i:nth-child(2) { background: #febc2e; } .dots i:nth-child(3) { background: #28c840; }
 header { position: fixed; z-index: 5; inset: 12px var(--pad) auto; display: flex; justify-content: center; font-weight: 600; pointer-events: none; }
 header > div { --tint: #0a1825bf; display: flex; justify-content: space-between; align-items: center; gap: 44px; padding: 3px 28px 1px; border-radius: 99px; pointer-events: auto; }
-header .name { font: 400 1.4rem/1 var(--rozha), Georgia, serif; padding: 12px 0 10px; } header a { text-decoration: none; padding: 11px 0; } header a:hover { text-decoration: underline; } nav { display: flex; gap: 26px; }
+header .name { letter-spacing: -0.045em; font: 700 1.5rem/1 var(--funnel), system-ui, sans-serif; padding: 12px 0 10px; } header a { text-decoration: none; padding: 11px 0; } header a { position: relative; transition: color 0.25s; }
+/* Hovering lights a string of lamps under the word, one by one: the Queen’s Necklace. */
+header a::after { content: ""; position: absolute; left: 50%; bottom: 1px; width: 52px; height: 11px; margin-left: -26px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 11'%3E%3Cg fill='%23ff9a3c' fill-opacity='.35'%3E%3Ccircle cx='4' cy='3.4' r='3.2'/%3E%3Ccircle cx='15' cy='6.3' r='3.2'/%3E%3Ccircle cx='26' cy='7.4' r='3.2'/%3E%3Ccircle cx='37' cy='6.3' r='3.2'/%3E%3Ccircle cx='48' cy='3.4' r='3.2'/%3E%3C/g%3E%3Cg fill='%23ffe3b0'%3E%3Ccircle cx='4' cy='3.4' r='1.5'/%3E%3Ccircle cx='15' cy='6.3' r='1.5'/%3E%3Ccircle cx='26' cy='7.4' r='1.5'/%3E%3Ccircle cx='37' cy='6.3' r='1.5'/%3E%3Ccircle cx='48' cy='3.4' r='1.5'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; clip-path: inset(0 100% 0 0); transition: clip-path 0.3s steps(5); pointer-events: none; }
+header a:focus-visible { color: #ffc978; } header a:focus-visible::after { clip-path: inset(0); }
+@media (hover: hover) { header a:hover { color: #ffc978; } header a:hover::after { clip-path: inset(0); } } nav { display: flex; gap: 26px; }
 .button { display: inline-block; background: var(--paper); color: var(--ink); font-weight: 650; text-decoration: none; padding: 14px 26px 12px; border-radius: 99px; transition: background-color 0.15s; } .button:hover { background: var(--lamp); }
 
 /* The city stays in place while the first three screens pass over it. */
@@ -30,11 +34,19 @@ header .name { font: 400 1.4rem/1 var(--rozha), Georgia, serif; padding: 12px 0 
 .over { position: relative; margin-top: -100vh; margin-top: -100svh; }
 .hero { height: 100vh; height: 100svh; min-height: 480px; position: relative; }
 /* Placed to match the 3D letters, which take over once they are ready. */
-h1 { position: absolute; font-family: var(--rozha), Georgia, serif; font-weight: 400; font-size: 13.5svh; line-height: 0.866; letter-spacing: 0; left: calc(50% - 53svh); top: 44.6svh; color: #ffefd2; transition: opacity 0.4s; white-space: nowrap; }
+h1 { position: absolute; font-family: var(--funnel), system-ui, sans-serif; font-weight: 700; font-size: 13.5svh; line-height: 0.8; letter-spacing: -0.05em; left: calc(50% - 53svh); top: 44.6svh; color: #ffefd2; transition: opacity 0.4s; white-space: nowrap; }
 /* The name is in the still picture and in the 3D bay. This one is for screen readers, search and copying. */
 h1 { opacity: 0; }
 .hero::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(#07121c00, #07121cb0); z-index: -1; }
 .intro { position: absolute; right: var(--pad); bottom: clamp(28px, 6vh, 64px); max-width: 23rem; } .intro p { font-size: 1.35rem; line-height: 1.38; margin-bottom: 20px; }
+.do { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; } .do .button { padding-inline: 22px; }
+.send { font: inherit; font-weight: 650; color: var(--paper); background: #0a182599; border: 1.5px solid #fff5e08c; border-radius: 99px; padding: 12.5px 20px 10.5px; cursor: pointer; transition: border-color 0.15s, color 0.15s; } .send:hover { border-color: #8fd0ff; color: #cfeaff; } .send[aria-disabled="true"] { opacity: 0.6; cursor: progress; }
+.intro .said { flex-basis: 100%; min-height: 2.7em; margin: 0; font-size: 1.02rem; line-height: 1.35; font-variant-numeric: tabular-nums; }
+@media (max-width: 460px) { .intro { bottom: 20px; right: var(--pad); left: var(--pad); max-width: none; } .intro p { font-size: 1.16rem; line-height: 1.32; margin-bottom: 14px; } .do { flex-wrap: wrap; gap: 8px; } .do .button { padding: 12px 17px 10px; } .send { padding: 10.5px 15px 8.5px; } .intro .said { font-size: 0.98rem; min-height: 2.6em; } }
+@media (max-width: 380px) { .do .button { padding-inline: 14px; } .send { padding-inline: 12px; } .do { font-size: 0.98em; } }
+@media (max-width: 460px) and (max-height: 740px) { .intro { bottom: 12px; } .intro p { font-size: 1.02rem; margin-bottom: 9px; } .do { gap: 6px 8px; } .intro .said { font-size: 0.92rem; } }
+.intro p, .intro .said { text-shadow: 0 0 14px #050d16e6, 0 1px 3px #050d1699; }
+.tower { position: absolute; left: 0; top: 0; opacity: 0; font-size: 0.98rem; line-height: 1; color: #d9f0ff; text-shadow: 0 0 12px #05101acc, 0 0 3px #05101a; white-space: nowrap; } .tower::before { content: ""; } .tower { margin: -20px 0 0 -30px; }
 .flight { position: relative; z-index: 0; height: 190vh; display: grid; align-items: center; padding: 0 var(--pad); }
 .flight p { font-size: clamp(1.8rem, 4.4vw, 4.2rem); line-height: 1.06; font-weight: 650; letter-spacing: -0.02em; max-width: 13em; text-wrap: balance; position: relative; }
 

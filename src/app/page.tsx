@@ -1,7 +1,9 @@
 import Image from "next/image";
+import { Out } from "@/components/Out";
 import Board from "@/components/Board";
 import City from "@/components/City";
 import { Logos } from "@/components/Logo";
+import LiveRequest from "@/components/LiveRequest";
 import Motion from "@/components/Motion";
 import Features from "@/components/Features";
 import Showcase from "@/components/Showcase";
@@ -22,9 +24,9 @@ export default function Page() {
           <div className="over">
             <section className="hero">
               <h1>Anand<br />Sundesha</h1>
-              <div className="intro"><p>I’m a full stack developer in Mumbai. I build web apps, from the database to the screen you tap.</p><a className="button" href="#work">See my work</a></div>
+              <div className="intro"><p>I’m a full stack developer in Mumbai. I build web apps, from the database to the screen you tap.</p><div className="do"><a className="button" href="#work">See my work</a><LiveRequest /></div></div>
             </section>
-            <section className="flight"><p>Every lit window here is someone at work. This is what I work with.</p></section>
+            <section className="flight"><p>Look how many lights are still on. Somebody up there is fixing one last bug. Here’s what I use to fix mine.</p></section>
             <section className="stack" id="stack" aria-labelledby="st"><h2 id="st">What I build with</h2><p className="hint">Open one to see where I used it.</p><Skills /></section>
           </div>
         </div>
@@ -33,7 +35,7 @@ export default function Page() {
             <section className={`show ${l.id}`} id={l.id} key={l.id} aria-labelledby={`h-${l.id}`}>
               {l.home && <div className="wall" />}
               <div className="about-it"><h2 id={`h-${l.id}`}>{l.name}</h2><p className="line">{l.line}</p><p className="credit">{l.credit}</p>
-                {(l.links.length > 0 || l.id === "kaammilega") && <div className="links">{l.links.map((k) => <a className="button" key={k.url} href={k.url}>{k.label}</a>)}{l.id === "kaammilega" && <TryBooking />}</div>}
+                {(l.links.length > 0 || l.id === "kaammilega") && <div className="links">{l.links.map((k) => <Out className="button" key={k.url} href={k.url}>{k.label}</Out>)}{l.id === "kaammilega" && <TryBooking />}</div>}
               </div>
               {l.id === "crm"
                 ? <><Board /><div className="parts">{l.parts.map((p) => <div key={p.title}><h3>{p.title}</h3><p>{p.text}</p></div>)}</div></>
@@ -53,11 +55,11 @@ export default function Page() {
             <p>I came to code from an arts degree. Then I did an MCA and a full stack Java course, and built one small site after another along the way.</p>
             <p>Now I work at Tzar Digital Agency in Mumbai. Most days that means Next.js and TypeScript on the front, and Go or Node.js behind it. In my own projects I like Java and Spring Boot.</p>
             <p>My resume and certificate say Anand Mali. That’s me too.</p>
-            <a className="button" href={person.resume}>Read my resume</a></div>
-          <ol className="glass">{path.map((s) => <li key={s.what}><b>{s.link ? <a href={s.link}>{s.what}</a> : s.what}</b><span>{s.where}</span><span className="when">{s.when}</span></li>)}</ol>
+            <Out className="button" href={person.resume}>Read my resume</Out></div>
+          <ol className="glass">{path.map((s) => <li key={s.what}><b>{s.link ? <Out href={s.link}>{s.what}</Out> : s.what}</b><span>{s.where}</span><span className="when">{s.when}</span></li>)}</ol>
         </section>
       </main>
-      <footer id="contact"><h2>Come and say hello</h2><a className="mail" href={`mailto:${person.email}`}>{person.email}</a><p><a href={person.linkedin}>LinkedIn</a><a href={person.github}>GitHub</a><a href={person.resume}>Resume</a></p></footer>
+      <footer id="contact"><h2>Come and say hello</h2><a className="mail" href={`mailto:${person.email}`}>{person.email}</a><p><Out href={person.linkedin}>LinkedIn</Out><Out href={person.github}>GitHub</Out><Out href={person.resume}>Resume</Out></p></footer>
       <Motion />
     </>
   );

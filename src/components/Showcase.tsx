@@ -1,4 +1,5 @@
 "use client";
+import { Out } from "./Out";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { more } from "@/lib/content";
@@ -23,7 +24,7 @@ export default function Showcase() {
       <ul className="shelf">{more.map((x, i) => (
         <li key={x.id} id={x.id}>
           <div className="glass thumb"><Bar /><Image src={x.image} alt="" sizes="(min-width: 900px) 19vw, 46vw" /></div>
-          <h3><a href={x.url} aria-haspopup="dialog" onClick={(e) => pick(e, i)}>{x.name}</a></h3><p>{x.kind}</p>
+          <h3><a href={x.url} target="_blank" rel="noopener" aria-haspopup="dialog" onClick={(e) => pick(e, i)}>{x.name}</a></h3><p>{x.kind}</p>
         </li>
       ))}</ul>
       <dialog className="look" ref={box} aria-labelledby="look" onClose={closed} onClick={(e) => { if (e.target === e.currentTarget) box.current?.close(); }} onKeyDown={(e) => { if (e.key === "ArrowRight") move(1); if (e.key === "ArrowLeft") move(-1); }}>
@@ -31,7 +32,7 @@ export default function Showcase() {
           <div className="look-top"><span className="address">{new URL(m.url).hostname.replace("www.", "")}</span><button type="button" onClick={() => box.current?.close()}>Close</button></div>
           <Image key={m.id} src={m.image} alt={`${m.name} home screen`} sizes="(min-width: 900px) 700px, 94vw" />
           <div className="look-text"><div aria-live="polite"><h3 id="look">{m.name}</h3><p className="kind">{m.kind}</p><p>{m.text}</p></div><Logos ids={m.uses} />
-            <p className="look-links"><a className="button" href={m.url}>Visit {m.name}</a>{m.code && <a href={m.code}>See the code</a>}</p>
+            <p className="look-links"><Out className="button" href={m.url}>Visit {m.name}</Out>{m.code && <Out href={m.code}>See the code</Out>}</p>
             <p className="turn"><button type="button" onClick={() => move(-1)}>Previous</button><button type="button" onClick={() => move(1)}>Next</button></p></div>
         </div>}
       </dialog>

@@ -19,8 +19,10 @@ Next.js, React, TypeScript, Three.js through React Three Fiber, GSAP ScrollTrigg
 - `src/scene/plan.ts`: the streets and buildings, shared by the 3D scene
 - `src/scene/shaders.ts`: windows, lamps, traffic, sky and water
 - `src/scene/Stage.tsx`: the camera flight
+- `src/app/api/request/route.ts`, `src/components/LiveRequest.tsx`: the live request. It really asks ShopEase to read its
+  database, and the time shown is measured on that click
 - `scripts/letters.mjs`: remakes the 3D name if it changes
 - `scripts/icon.mjs`: remakes the favicon
 
 Without 3D, or with data saver on, visitors get a still of the bay and a flat map; everything else works the same.
-Fonts: Anek Latin by Ek Type and Rozha One by Indian Type Foundry, both SIL Open Font License.
+Fonts: Anek Latin by Ek Type and Funnel Display by Dicotype, both SIL Open Font License.

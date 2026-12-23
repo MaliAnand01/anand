@@ -2,6 +2,10 @@ import * as THREE from "three";
 import { Font, type FontData } from "three/examples/jsm/loaders/FontLoader.js";
 import { TextGeometry } from "three/examples/jsm/geometries/TextGeometry.js";
 import { Reflector } from "three/examples/jsm/objects/Reflector.js";
+import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
+import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
+import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import * as M from "./models";
 import * as S from "./shaders";
 import name from "./name.json";
@@ -10,7 +14,7 @@ import { blocks, coast, inland, rnd, route, routeLength, streets } from "./plan"
 THREE.ColorManagement.enabled = false;
 
 /** Everything in the scene that changes per frame, kept in one place. */
-export const shared = { uTime: { value: 6 }, uMap: { value: 0 }, uScale: { value: 900 }, uOn: { value: 0 }, uFade: { value: 1 } };
+export const shared = { uTime: { value: 6 }, uMap: { value: 0 }, uScale: { value: 900 }, uOn: { value: 0 }, uFade: { value: 1 }, uServer: { value: new THREE.Vector4(0, 0, 0, 0) }, uStore: { value: new THREE.Vector4(0, 0, 0, 0) } };
 const mat = (s: { vertexShader: string; fragmentShader: string }, extra: Partial<THREE.ShaderMaterialParameters> = {}, uniforms = {}) =>
   new THREE.ShaderMaterial({ ...s, ...extra, uniforms: { ...shared, ...uniforms } });
 
@@ -95,16 +99,15 @@ function posts() {
   return instanced(M.post(), mat(S.posts), at.length, (o, i) => { o.position.set(at[i][0], 0.4, at[i][1]); o.rotation.y = at[i][2]; });
 }
 
-/** Boats on the bay. The ferry goes round in a wide loop, the others rock where they are. */
 /** Everything that moves by itself in the bay: the boats and the plane. */
 export function makeBoats() {
   const g = new THREE.Group(), m = mat(S.boats, { side: THREE.DoubleSide });
-  const jet = new THREE.Group(), flash = new THREE.Mesh(M.strobe(), m); jet.add(new THREE.Mesh(M.plane(), m), new THREE.Mesh(M.wingLamps(), m), flash); jet.scale.setScalar(1.25); g.add(jet);
+  const jet = new THREE.Group(); jet.add(new THREE.Mesh(M.plane(), m), new THREE.Mesh(M.wingLamps(), m)); jet.scale.setScalar(0.85); g.add(jet);
   const ferry = new THREE.Mesh(M.ferry(), m), fish = M.fishing(), sail = M.sail(); g.add(ferry);
   const still = ([[fish, 33, -20, 2.5, 1], [fish, 24, -34, 0.5, 0.9], [sail, 41, -36, 2.9, 1.15], [sail, -34, -52, 0.3, 1.3], [fish, -44, -26, 0.4, 1]] as [THREE.BufferGeometry, number, number, number, number][]).map(([geo, x, z, turn, size]) => { const o = new THREE.Mesh(geo, m); o.position.set(x, 0, z); o.rotation.y = turn; o.scale.setScalar(size); g.add(o); return { o, x, z, turn }; });
   const tick = (t: number) => {
     // The plane climbs out over the towers, leaves, and comes round again about every 45 seconds.
-    const go = (t * 9 + 96) % 410 - 190; jet.position.set(go, 46 + go * 0.02, -118 - go * 0.06); jet.rotation.set(-0.12, 0.06, 0.05); flash.visible = t % 1.4 < 0.09 || (t % 1.4 > 0.2 && t % 1.4 < 0.27);
+    const go = (t * 9 + 96) % 410 - 190; jet.position.set(go, 52 + go * 0.02, -118 - go * 0.06); jet.rotation.set(-0.12, 0.06, 0.05);
     const a = 0.35 - t * 0.022, x = -22 + Math.cos(a) * 52, z = -52 + Math.sin(a) * 20;
     ferry.position.set(x, Math.sin(t * 0.8) * 0.07, z); ferry.rotation.set(Math.sin(t * 0.7) * 0.012, Math.atan2(Math.cos(a) * 20, Math.sin(a) * 52), 0);
     still.forEach(({ o, x, z, turn }, i) => { const s = t * 0.9 + i * 2.1; o.position.set(x + Math.sin(t * 0.09 + i) * 1.6, Math.sin(s) * 0.1, z + Math.cos(t * 0.07 + i) * 0.9); o.rotation.set(Math.sin(s * 0.8) * 0.05, turn + Math.sin(t * 0.11 + i) * 0.12, Math.cos(s) * 0.03); });
@@ -133,16 +136,19 @@ export function makeSea(res: number) {
   const u = (sea.material as THREE.ShaderMaterial).uniforms;
   u.uTime = shared.uTime; u.uMap = shared.uMap;
   u.uTouch = { value: Array.from({ length: 10 }, () => new THREE.Vector3(0, 0, -99)) }; u.uGlow = { value: new THREE.Vector3(0, 0, 0) };
-  return { sea, touch: u.uTouch.value as THREE.Vector3[], glow: u.uGlow.value as THREE.Vector3 };
+  // On a slow device the mirror is redrawn every second frame. The ripples hide it.
+  const paint = sea.onBeforeRender, rest = { on: false }; let turn = 0;
+  sea.onBeforeRender = function (...a) { if (rest.on && turn++ % 2) return; paint.apply(this, a); };
+  return { sea, rest, touch: u.uTouch.value as THREE.Vector3[], glow: u.uGlow.value as THREE.Vector3 };
 }
 
 /** The name, standing in the bay on posts. Drawn from the same typeface as the page. */
 export function makeSign() {
-  const font = new Font(name as unknown as FontData), size = 8, g = new THREE.Group(), up = size / name.resolution;
-  const face = mat(S.sign, { transparent: true }), rows: [string, number][] = [["1", 8.6], ["2", 1.9]];
+  const font = new Font(name as unknown as FontData), size = 8.4, g = new THREE.Group(), up = size / name.resolution;
+  const face = mat(S.sign, { transparent: true }), rows: [string, number][] = [["1", 8.5], ["2", 1.9]];
   const canvas = document.createElement("canvas"); canvas.width = 1024; canvas.height = 512; const c = canvas.getContext("2d")!; c.fillStyle = "#000"; c.fillRect(0, 0, 1024, 512);
   for (const [key, y] of rows) {
-    const t = new THREE.Mesh(new TextGeometry(key, { font, size, depth: 0.9, curveSegments: 5, bevelEnabled: false }), face); t.position.y = y; g.add(t);
+    const t = new THREE.Mesh(new TextGeometry(key, { font, size, depth: 0.32, curveSegments: 6, bevelEnabled: false }), face); t.position.y = y; g.add(t);
   }
   const W = name.glyphs["2"].ha * up;
   // A soft copy of the letters behind them makes the glow, without blurring the whole screen each frame.
@@ -165,7 +171,7 @@ export function makeSign() {
 
 export function makeCity() {
   const g = new THREE.Group();
-  const dome = new THREE.Mesh(new THREE.SphereGeometry(700, 32, 20), mat(S.sky, { side: THREE.BackSide, depthWrite: false })); dome.renderOrder = -1; dome.frustumCulled = false;
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(700, 32, 20), mat(S.sky, { side: THREE.BackSide, depthWrite: false })); dome.renderOrder = 9; /* after the city, so only the sky you can see is painted */ dome.frustumCulled = false;
   g.add(dome, land(), roads(), drive(), city(), ...vehicles(), posts(), lights());
   return g;
 }
@@ -187,4 +193,21 @@ export function makeRoute() {
   const mesh = instanced(geo, m, legs.length, (o, i) => { const { a, b } = legs[i], dx = b[0] - a[0], dz = b[1] - a[1]; o.position.set((a[0] + b[0]) / 2, 0.5, (a[1] + b[1]) / 2); o.rotation.y = Math.atan2(-dz, dx); o.scale.set(Math.hypot(dx, dz) + 0.7, 1, 0.7); });
   mesh.renderOrder = 5;
   return { mesh, reach, show, lean: { x: 0, z: 0 } };
+}
+
+/** Glow and film finish. Lamps and windows are drawn brighter than white, so only real light sources glow. */
+export function makeFilm(gl: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera) {
+  const out = new EffectComposer(gl, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 })), glow = new UnrealBloomPass(new THREE.Vector2(4, 4), 0.34, 0.45, 0.98), last = new ShaderPass(S.film);
+  last.uniforms.uTime = shared.uTime; last.uniforms.uMap = shared.uMap;
+  out.addPass(new RenderPass(scene, camera)); out.addPass(glow); out.addPass(last);
+  return { size: (w: number, h: number, sharp: number) => { out.setPixelRatio(sharp); out.setSize(w, h); glow.setSize(w * sharp * 0.5, h * sharp * 0.5); }, draw: () => out.render(), dispose: () => { glow.dispose(); last.dispose(); out.dispose(); } };
+}
+
+/** The towers that play the server and the database in a live request. */
+export const server = new THREE.Vector3(-11.76, 44.6, -185.4), store = new THREE.Vector3(27.77, 41.4, -185.4);
+export function makeSignal() {
+  const n = 220, g = new THREE.BufferGeometry(), u = { uA: { value: new THREE.Vector3() }, uB: { value: new THREE.Vector3() }, uGo: { value: 2 } };
+  g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute("aBack", new THREE.BufferAttribute(Float32Array.from({ length: n }, (_, i) => i / n), 1));
+  const o = new THREE.Points(g, mat(S.signal, { blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, transparent: true }, u)); o.frustumCulled = false; o.visible = false;
+  return { o, ...u };
 }

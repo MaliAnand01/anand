@@ -86,8 +86,7 @@ export const plane = () => {
   }
   return mergeGeometries(p)!;
 };
-/** The lamps that show on a plane at night: red on the left wing, green on the right, and a white flash. */
+/** The lamps that show on a plane at night: red on the left wing, green on the right. They stay on: a blinking one reads as a glitch. */
 export const wingLamps = () => mergeGeometries([box(0.34, 0.34, 0.34, -1.4, 0.38, -7.6, [1, 0.12, 0.08], 3), box(0.34, 0.34, 0.34, -1.4, 0.38, 7.6, [0.15, 1, 0.45], 3)])!;
-export const strobe = () => mergeGeometries([box(0.5, 0.5, 0.5, -2.2, 0.4, -7.7, [1, 1, 1], 3), box(0.5, 0.5, 0.5, -2.2, 0.4, 7.7, [1, 1, 1], 3), box(0.42, 0.42, 0.42, 0, -1, 0, [1, 0.16, 0.1], 3), box(0.42, 0.42, 0.42, -8, 0.6, 0, [1, 1, 1], 3)])!;
 /** A street lamp: post, arm over the road, and the lamp head. */
 export const post = () => mergeGeometries([box(0.09, 2.3, 0.09, 0, 1.15, 0, [0.36, 0.33, 0.3]), box(0.7, 0.07, 0.07, 0.3, 2.3, 0, [0.36, 0.33, 0.3]), box(0.34, 0.08, 0.16, 0.58, 2.25, 0, white, 3)])!;

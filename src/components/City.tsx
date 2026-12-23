@@ -37,7 +37,7 @@ export default function City() {
     <div className="city" ref={box} aria-hidden="true">
       <div className="poster" />
       {mode === "flat" && <FlatMap />}
-      {mode === "3d" && <div className={lit ? "canvas lit" : "canvas"}><Stage onReady={ready} onFail={fail} run={on} /></div>}
+      {mode === "3d" && <div className={lit ? "canvas lit" : "canvas"}><Stage onReady={ready} onFail={fail} run={on} /><b className="tower" ref={(e) => { live.pins.server = e; }}>Server</b><b className="tower" ref={(e) => { live.pins.store = e; }}>Database</b></div>}
       <div className="shade" />
     </div>
   );
