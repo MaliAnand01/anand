@@ -54,7 +54,7 @@ export default function Page() {
           <div><h2 id="ab">From a Bachelor of Arts to Spring Boot</h2>
             <p>I came to code from an arts degree. Then I did an MCA and a full stack Java course, and built one small site after another along the way.</p>
             <p>Now I work at Tzar Digital Agency in Mumbai. Most days that means Next.js and TypeScript on the front, and Go or Node.js behind it. In my own projects I like Java and Spring Boot.</p>
-            <p>My resume and certificate say Anand Mali. That’s me too.</p>
+            <p>My certificate says Anand Mali. That’s me too.</p>
             <Out className="button" href={person.resume}>Read my resume</Out></div>
           <ol className="glass">{path.map((s) => <li key={s.what}><b>{s.link ? <Out href={s.link}>{s.what}</Out> : s.what}</b><span>{s.where}</span><span className="when">{s.when}</span></li>)}</ol>
         </section>

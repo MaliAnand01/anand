@@ -46,10 +46,10 @@ import aurelia4m from "@/assets/tour/aurelia-4-m.webp";
 export const person = {
   name: "Anand Sundesha",
   email: "anandsundesha@gmail.com",
-  linkedin: "https://www.linkedin.com/in/anand-mali",
+  linkedin: "https://www.linkedin.com/in/anand-sundesha",
   github: "https://github.com/MaliAnand01",
   /** The version without a phone number. Never put the other one in public/. */
-  resume: "/Anand-Mali-Resume.pdf",
+  resume: "/Anand-Sundesha-Resume.pdf",
   certificate: "https://wingz.itvedant.com/site/verify-certificate?id=MzIwNDQ%3D",
 };
 
