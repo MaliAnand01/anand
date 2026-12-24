@@ -232,9 +232,9 @@ export const beams = {
 
 /** The last step, like developing film: soft highlights, a cool shadow, a little grain and darker corners. */
 export const film = {
-  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uMap: { value: 0 } },
+  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uMap: { value: 0 }, uMood: { value: 0 } },
   vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
-  fragmentShader: /* glsl */ `uniform sampler2D tDiffuse; uniform float uTime, uMap; varying vec2 vUv;
+  fragmentShader: /* glsl */ `uniform sampler2D tDiffuse; uniform float uTime, uMap, uMood; varying vec2 vUv;
 float h(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 void main(){
   vec3 c = max(texture2D(tDiffuse, vUv).rgb, 0.0);
@@ -242,6 +242,8 @@ void main(){
   float l = dot(c, vec3(0.3, 0.59, 0.11));
   c += vec3(-0.004, 0.001, 0.009) * (1.0 - smoothstep(0.0, 0.35, l));
   vec2 q = vUv - 0.5; c *= 1.0 - dot(q, q) * 0.46 * (1.0 - uMap);
+  /* The city goes dark before Atmos arrives: lights last, down to that section's own black. */
+  c = mix(c, vec3(0.047, 0.047, 0.071), clamp(uMood * (1.5 - 0.5 * smoothstep(0.1, 0.7, l)), 0.0, 1.0));
   c += (h(gl_FragCoord.xy + fract(uTime * 7.0) * 61.0) - 0.5) * 0.020 * (1.0 - l * 0.6);
   gl_FragColor = vec4(c, 1.0); }`,
 };

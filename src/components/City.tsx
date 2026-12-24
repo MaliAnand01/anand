@@ -22,6 +22,7 @@ export default function City() {
     gsap.registerPlugin(ScrollTrigger);
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const st = ScrollTrigger.create({ trigger: ".city", start: "top top", endTrigger: "#stack", end: "top top", onUpdate: (s) => { live.flight = still ? Math.round(s.progress) : s.progress; }, onRefresh: (s) => { live.flight = still ? Math.round(s.progress) : s.progress; } });
+    const melt = ScrollTrigger.create({ trigger: "#atmos", start: "top 115%", end: "top 62%", onUpdate: (s) => { live.mood = s.progress; }, onRefresh: (s) => { live.mood = s.progress; } });
     const shade = ScrollTrigger.create({ trigger: ".flight p", start: "top 88%", end: "top 10%", toggleClass: { targets: ".shade", className: "on" } });
     const leave = still ? [] : [
       gsap.to(".intro", { opacity: 0, ease: "none", scrollTrigger: { trigger: ".hero", start: "18% top", end: "52% top", scrub: true } }),
@@ -29,7 +30,7 @@ export default function City() {
       gsap.fromTo(".flight p", { opacity: 1 }, { opacity: 0, ease: "none", immediateRender: false, scrollTrigger: { trigger: ".flight p", start: "top 26%", end: "top 6%", scrub: true } }),
     ];
     const io = new IntersectionObserver(([e]) => setOn(e.isIntersecting)); io.observe(box.current!);
-    return () => { cool(); st.kill(); shade.kill(); leave.forEach((t) => { t.scrollTrigger?.kill(); t.kill(); }); io.disconnect(); };
+    return () => { cool(); st.kill(); shade.kill(); melt.kill(); leave.forEach((t) => { t.scrollTrigger?.kill(); t.kill(); }); io.disconnect(); };
   }, []);
   const ready = useCallback(() => { setLit(true); delete document.documentElement.dataset.warm; document.documentElement.dataset.lit = "1"; }, []);
   const fail = useCallback(() => { setMode("flat"); setLit(false); delete document.documentElement.dataset.warm; delete document.documentElement.dataset.lit; }, []);

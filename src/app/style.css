@@ -24,7 +24,7 @@ header a:focus-visible { color: #ffc978; } header a:focus-visible::after { clip-
 .button { display: inline-block; background: var(--paper); color: var(--ink); font-weight: 650; text-decoration: none; padding: 14px 26px 12px; border-radius: 99px; transition: background-color 0.15s; } .button:hover { background: var(--lamp); }
 
 /* The city stays in place while the first three screens pass over it. */
-.world { position: relative; }
+.world { position: relative; } :root { --melt: 46vh; --melt: 46svh; }
 .city { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--night); }
 .poster, .canvas, .flat { position: absolute; inset: 0; width: 100%; height: 100%; }
 .shade { position: absolute; inset: 0; background: linear-gradient(90deg, #07121ce0, #07121cc0 38%, #07121c00 68%); opacity: 0; transition: opacity 0.5s; will-change: opacity; } .shade.on { opacity: 1; }
@@ -88,7 +88,7 @@ footer { padding: clamp(70px, 9vw, 130px) var(--pad); } footer h2 { font-size: c
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .flight { height: 60vh; } }
 
 /* Skills, over the lit streets. */
-.stack { min-height: 100vh; min-height: 100svh; padding: 100px var(--pad) 70px; background: linear-gradient(#07121c00, #07121cb8 16%, #07121ccc); }
+.stack { min-height: 100vh; min-height: 100svh; padding: 100px var(--pad) calc(70px + var(--melt)); background: linear-gradient(#07121c00, #07121cb8 130px, #07121ccc calc(100% - var(--melt) - 70px), #0a0f18cc calc(100% - var(--melt) * 0.5), #0c0c12); }
 .stack h2, .more h2, .me h2 { font-size: clamp(2.1rem, 4.6vw, 4.3rem); max-width: 14em; }
 .hint { color: var(--soft); margin-top: 14px; }
 .desk { min-height: min(58vh, 640px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr); gap: 24px; margin-top: clamp(22px, 3.6vh, 40px); align-items: stretch; }
@@ -120,7 +120,11 @@ footer { padding: clamp(70px, 9vw, 130px) var(--pad); } footer h2 { font-size: c
 .feats li { position: static; } .feats h3 { position: relative; } .feats figure { position: absolute; top: 50%; translate: 0 -50%; left: calc(100% / 0.32 * 0.33); width: calc(100% / 0.32 * 0.67); aspect-ratio: 8 / 5; overflow: hidden; border-radius: 19px; background: #111; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; } .feats .on figure { opacity: 1; visibility: visible; } .feats img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .show .parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 44px; } .show .parts h3 { font-size: 1.6rem; } .show .parts p { margin-top: 10px; color: var(--dim); max-width: 30em; }
 .atmos { --g1: #0f6374; --g2: #6a1a6e; } .kaammilega { --g1: #ffc08e; --g2: #8fb5ff; } .aurelia { --g1: #5d431b; --g2: #4a2d12; }
-.atmos { --dim: #c3c3d2; --tint: #14141f99; background: #0c0c12; } .atmos h2 { color: #fff; }
+.atmos { --dim: #c3c3d2; --tint: #14141f99; }
+/* The city melts into Atmos: this section starts clear, over the last stretch of the city, and closes in softly. */
+#work .atmos { margin-top: calc(var(--melt) * -1); padding-top: calc(var(--melt) * 0.72); background: linear-gradient(#0c0c1200, #0c0c1226 calc(var(--melt) * 0.14), #0c0c1280 calc(var(--melt) * 0.36), #0c0c12d9 calc(var(--melt) * 0.6), #0c0c12 calc(var(--melt) * 0.85)); }
+#work, #atmos { scroll-margin-top: calc(var(--melt) * -0.4); }
+.atmos .wall::before { background: radial-gradient(60vw 50vh at 8% 50%, color-mix(in srgb, var(--g1) 80%, #0000), color-mix(in srgb, var(--g1) 34%, #0000) 38%, #0000 84%), radial-gradient(50vw 50vh at 92% 76%, var(--g2), #0000 72%); } .atmos h2 { color: #fff; }
 .kaammilega { --dim: #3a4963; --tint: #ffffffa6; background: #e6efff; color: #0a1230; } .kaammilega .button:not(.second) { background: #0a1230; color: #fff; } .kaammilega .button:not(.second):hover { background: #c24a00; } .kaammilega :focus-visible, .crm :focus-visible { outline-color: #0a1230; }
 .crm { --dim: #3f5348; background: #f0b429; --dim: #3b2f0a; color: #14251c; } .crm .button { background: #14251c; color: #fff; }
 .aurelia { --dim: #cdc2b0; --tint: #17110a99; background: #060504; } .aurelia h2 { color: #d9b57c; font-weight: 500; letter-spacing: -0.02em; }

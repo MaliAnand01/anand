@@ -6,6 +6,8 @@ export const live = {
   pins: { worker: null as HTMLElement | null, home: null as HTMLElement | null, server: null as HTMLElement | null, store: null as HTMLElement | null },
   /** The live request: set by the button, acted out by the city. */
   call: { start: false, answered: false, reached: true, done: null as (() => void) | null },
+  /** 0 to 1 as the city goes dark before Atmos, the section after it. */
+  mood: 0,
   /** True while the 3D bay is on screen. */
   seen: false,
 };

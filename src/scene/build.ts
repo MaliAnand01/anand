@@ -14,7 +14,7 @@ import { blocks, coast, inland, rnd, route, routeLength, streets } from "./plan"
 THREE.ColorManagement.enabled = false;
 
 /** Everything in the scene that changes per frame, kept in one place. */
-export const shared = { uTime: { value: 6 }, uMap: { value: 0 }, uScale: { value: 900 }, uOn: { value: 0 }, uFade: { value: 1 }, uServer: { value: new THREE.Vector4(0, 0, 0, 0) }, uStore: { value: new THREE.Vector4(0, 0, 0, 0) } };
+export const shared = { uTime: { value: 6 }, uMap: { value: 0 }, uScale: { value: 900 }, uOn: { value: 0 }, uMood: { value: 0 }, uFade: { value: 1 }, uServer: { value: new THREE.Vector4(0, 0, 0, 0) }, uStore: { value: new THREE.Vector4(0, 0, 0, 0) } };
 const mat = (s: { vertexShader: string; fragmentShader: string }, extra: Partial<THREE.ShaderMaterialParameters> = {}, uniforms = {}) =>
   new THREE.ShaderMaterial({ ...s, ...extra, uniforms: { ...shared, ...uniforms } });
 
@@ -198,7 +198,7 @@ export function makeRoute() {
 /** Glow and film finish. Lamps and windows are drawn brighter than white, so only real light sources glow. */
 export function makeFilm(gl: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera) {
   const out = new EffectComposer(gl, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 })), glow = new UnrealBloomPass(new THREE.Vector2(4, 4), 0.34, 0.45, 0.98), last = new ShaderPass(S.film);
-  last.uniforms.uTime = shared.uTime; last.uniforms.uMap = shared.uMap;
+  last.uniforms.uTime = shared.uTime; last.uniforms.uMap = shared.uMap; last.uniforms.uMood = shared.uMood;
   out.addPass(new RenderPass(scene, camera)); out.addPass(glow); out.addPass(last);
   return { size: (w: number, h: number, sharp: number) => { out.setPixelRatio(sharp); out.setSize(w, h); glow.setSize(w * sharp * 0.5, h * sharp * 0.5); }, draw: () => out.render(), dispose: () => { glow.dispose(); last.dispose(); out.dispose(); } };
 }

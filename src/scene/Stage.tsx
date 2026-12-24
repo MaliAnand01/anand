@@ -78,7 +78,7 @@ function World({ onReady, on }: { onReady: () => void; on: boolean }) {
     const t = shared.uTime.value, since = lit.current < 0 ? -1 : still ? 9 : t - lit.current;
     shown.current = still ? live.flight : shown.current + (live.flight - shown.current) * Math.min(1, d * 7);
     const p = shown.current, map = ease(0.62, 0.96, p), over = 1 - ease(0.05, 0.5, p);
-    shared.uMap.value = map; shared.uFade.value = 1 - ease(0.1, 0.26, p); boats.group.visible = p < 0.8; city.getObjectByName("town")!.visible = p > 0.42; boats.tick(t); sign.visible = p < 0.27; water.sea.visible = p < 0.9;
+    shared.uMap.value = map; shared.uMood.value += (live.mood - shared.uMood.value) * (still ? 1 : Math.min(1, d * 8)); shared.uFade.value = 1 - ease(0.1, 0.26, p); boats.group.visible = p < 0.8; city.getObjectByName("town")!.visible = p > 0.42; boats.tick(t); sign.visible = p < 0.27; water.sea.visible = p < 0.9;
     shared.uOn.value = 0.6 + 0.4 * THREE.MathUtils.smoothstep(since, 0.2, 1.4);
     m.sx += (m.x - m.sx) * d * 3; m.sy += (m.y - m.sy) * d * 3;
     water.glow.x += (m.hit.x - water.glow.x) * d * 7; water.glow.y += (m.hit.z - water.glow.y) * d * 7; water.glow.z = Math.min(1, water.glow.z + (m.n ? d : 0));
