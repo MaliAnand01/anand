@@ -24,7 +24,7 @@ export default function Page() {
           <div className="over">
             <section className="hero">
               <h1>Anand<br />Sundesha</h1>
-              <div className="intro"><p>I’m a full stack developer in Mumbai. I build web apps, from the database to the screen you tap.</p><div className="do"><a className="button" href="#work">See my work</a><LiveRequest /></div></div>
+              <div className="intro"><p>I’m a full stack developer in Mumbai. I build web apps, from the database to the screen you tap.</p><p className="open">{person.open}</p><div className="do"><a className="button" href="#work">See my work</a><LiveRequest /></div></div>
             </section>
             <section className="flight"><p>Look how many lights are still on. Somebody up there is fixing one last bug. Here’s what I use to fix mine.</p></section>
             <section className="stack" id="stack" aria-labelledby="st"><h2 id="st">What I build with</h2><p className="hint">Open one to see where I used it.</p><Skills /></section>
@@ -59,7 +59,7 @@ export default function Page() {
           <ol className="glass">{path.map((s) => <li key={s.what}><b>{s.link ? <Out href={s.link}>{s.what}</Out> : s.what}</b><span>{s.where}</span><span className="when">{s.when}</span></li>)}</ol>
         </section>
       </main>
-      <footer id="contact"><h2>Come and say hello</h2><a className="mail" href={`mailto:${person.email}`}>{person.email}</a><p><Out href={person.linkedin}>LinkedIn</Out><Out href={person.github}>GitHub</Out><Out href={person.resume}>Resume</Out></p></footer>
+      <footer id="contact"><h2>Come and say hello</h2><p className="open">{person.open}</p><a className="mail" href={`mailto:${person.email}`}>{person.email}</a><p><Out href={person.linkedin}>LinkedIn</Out><Out href={person.github}>GitHub</Out><Out href={person.resume}>Resume</Out></p></footer>
       <Motion />
     </>
   );

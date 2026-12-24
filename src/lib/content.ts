@@ -45,6 +45,7 @@ import aurelia4m from "@/assets/tour/aurelia-4-m.webp";
 
 export const person = {
   name: "Anand Sundesha",
+  open: "Open to full stack roles in Mumbai or remote.",
   email: "anandsundesha@gmail.com",
   linkedin: "https://www.linkedin.com/in/anand-sundesha",
   github: "https://github.com/MaliAnand01",
