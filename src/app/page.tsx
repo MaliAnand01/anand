@@ -16,7 +16,7 @@ export default function Page() {
   return (
     <>
       <a className="skip" href="#work">Skip to the work</a>
-      <link rel="preload" as="image" href="/bay-wide.webp" media="(min-aspect-ratio: 95/100)" /><link rel="preload" as="image" href="/bay-tall.webp" media="(max-aspect-ratio: 95/100)" />
+      <link rel="preload" as="image" href="/bay-long.webp" media="(min-aspect-ratio: 18/10)" /><link rel="preload" as="image" href="/bay-wide.webp" media="(min-aspect-ratio: 95/100) and (max-aspect-ratio: 17999/10000)" /><link rel="preload" as="image" href="/bay-mid.webp" media="(min-aspect-ratio: 47/100) and (max-aspect-ratio: 9499/10000)" /><link rel="preload" as="image" href="/bay-tall.webp" media="(max-aspect-ratio: 4699/10000)" />
       <header><div className="glass"><a className="name" href="#top">Anand Sundesha</a><nav aria-label="Main"><a href="#stack">Skills</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
       <main id="top">
         <div className="world">
@@ -51,9 +51,10 @@ export default function Page() {
           <Showcase />
         </section>
         <section className="me" id="about" aria-labelledby="ab"><div className="wall" />
-          <div><h2 id="ab">From a Bachelor of Arts to Spring Boot</h2>
-            <p>I came to code from an arts degree. Then I did an MCA and a full stack Java course, and built one small site after another along the way.</p>
-            <p>Now I work at Tzar Digital Agency in Mumbai. Most days that means Next.js and TypeScript on the front, and Go or Node.js behind it. In my own projects I like Java and Spring Boot.</p>
+          <div><h2 id="ab">Next.js by day, Spring Boot for fun</h2>
+            <p>I work at Tzar Digital Agency in Mumbai. I joined as an intern in June 2026 and became a full stack developer there in October. Most days I’m writing Next.js and TypeScript on the front, with Go or Node.js behind it.</p>
+            <p>In my own projects I like Java and Spring Boot. Atmos and Pawly both run on it.</p>
+            <p>I also have an MCA and a full stack Java certificate, and I built one small site after another while I was studying.</p>
             <p>My certificate says Anand Mali. That’s me too.</p>
             <Out className="button" href={person.resume}>Read my resume</Out></div>
           <ol className="glass">{path.map((s) => <li key={s.what}><b>{s.link ? <Out href={s.link}>{s.what}</Out> : s.what}</b><span>{s.where}</span><span className="when">{s.when}</span></li>)}</ol>

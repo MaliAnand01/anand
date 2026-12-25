@@ -8,8 +8,8 @@ export function HomePage({ wide, tall, name, site }: { wide: StaticImageData[]; 
   return (
     <div className="page" style={{ "--wide": ratio(wide), "--tall": ratio(tall) } as CSSProperties}>
       <div className="hold"><div className="glass window"><Bar><span className="address">{site}</span></Bar><div className="pane">
-        <div className="wide">{wide.map((s, i) => <Image key={i} src={s} alt={i ? "" : `The ${name} home page, top to bottom`} sizes="(min-width: 900px) 80vw, 1px" />)}</div>
-        <div className="tall">{tall.map((s, i) => <Image key={i} src={s} alt={i ? "" : `The ${name} home page on a phone, top to bottom`} sizes="(min-width: 900px) 1px, 92vw" />)}</div>
+        <div className="wide">{wide.map((s, i) => <Image key={i} src={s} alt={i ? "" : `The ${name} home page, top to bottom`} sizes="(min-width: 900px) 80vw, (max-height: 520px) and (orientation: landscape) 60vw, 1px" />)}</div>
+        <div className="tall">{tall.map((s, i) => <Image key={i} src={s} alt={i ? "" : `The ${name} home page on a phone, top to bottom`} sizes="(min-width: 900px) 1px, (max-height: 520px) and (orientation: landscape) 1px, 92vw" />)}</div>
       </div></div></div>
     </div>
   );
